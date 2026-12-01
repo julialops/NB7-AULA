@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula NB7 — Acampamento Marielle Vive</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #3A2E28;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  .container {
+    width: 100%;
+    max-width: 680px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+
+  /* ========================================
+     LINK DO VÍDEO — edite o href e o texto
+     ======================================== */
+  .nisia-link {
+    display: block;
+    text-align: center;
+    padding: 14px 20px;
+    background: rgba(42, 171, 179, 0.12);
+    color: #2AABB3;
+    font-size: 13px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 0 50px;
+    transition: background 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .nisia-link:hover { background: rgba(42, 171, 179, 0.22); }
+  .nisia-label { font-size: 11px; color: #2AABB3; opacity: 0.5; display: block; margin-top: 4px; }
+  .spacer { height: 50px; }
+
+  /* ===== NAVEGAÇÃO INTERNA ===== */
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #3A2E28;
+    border-bottom: 1px solid rgba(42, 171, 179, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .nav-links a {
+    color: #E8DCC8;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    padding: 5px 12px;
+    border: 1px solid rgba(42, 171, 179, 0.25);
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover {
+    background: rgba(42, 171, 179, 0.15);
+    border-color: #2AABB3;
+    color: #2AABB3;
+  }
+  .nav-links a .nav-emoji {
+    margin-right: 3px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ===== NAVEGAÇÃO — links internos para as seções ===== -->
+<nav class="nav-links">
+  <a href="#sec-sabado" onclick="scrollToSection(395)"><span class="nav-emoji">☀</span>Sábado</a>
+  <a href="#sec-domingo" onclick="scrollToSection(1820)"><span class="nav-emoji">🌿</span>Domingo</a>
+  <a href="#sec-hospedagem" onclick="scrollToSection(2685)"><span class="nav-emoji">🏕</span>Hospedagem</a>
+  <a href="#sec-oquelevar" onclick="scrollToSection(2090)"><span class="nav-emoji">🎒</span>O que levar</a>
+  <a href="https://drive.google.com/file/d/1sf1TaxomilykSoX4zFVzHegt7AFXTW7T/view?usp=drive_link" target="_blank" rel="noopener"><span class="nav-emoji">📄</span>Cartilha Ana Primavesi</a>
+  <a href="https://drive.google.com/file/d/1PYp8333br9qKNunZt9p4kkcPOZK_Ju4r/view?usp=drive_link" target="_blank" rel="noopener"><span class="nav-emoji">📄</span>Texto: Justiça socioambiental</a>
+</nav>
+
+<svg viewBox="0 0 680 3480" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Carta convite — Vivência no Acampamento Marielle Vive</title>
+
+<!-- ============================================================
+  PALETA DE CORES — edite aqui para mudar as cores globais
+
+  Bege fundo:    #F2EDE4
+  Marrom escuro:  #3A2E28
+  Terracota:      #D4654A  (troncos, acentos, horários)
+  Turquesa:       #2AABB3  (curvas de nível, água, destaques)
+  Verde oliva:    #7A8C3A  (copas de árvore, vegetação)
+  Verde escuro:   #4A5C2A  (sombras de copa)
+  Verde amarelo:  #9BA84A  (luz nas copas)
+  Marrom tronco:  #6B4A32  (troncos mais claros)
+  Terra:          #5A4A3A  (solo)
+============================================================ -->
+
+<defs>
+  <!-- Textura granulada — simula impressão artesanal -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" stitchTiles="stitch" result="n"/>
+    <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+    <feBlend in="SourceGraphic" in2="g" mode="multiply"/>
+  </filter>
+  <pattern id="speckle" width="6" height="6" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r="0.6" fill="#3A2E28" opacity="0.06"/>
+    <circle cx="4" cy="4" r="0.5" fill="#3A2E28" opacity="0.05"/>
+    <circle cx="2" cy="5" r="0.4" fill="#3A2E28" opacity="0.04"/>
+  </pattern>
+
+  <!-- Textura de xilogravura para as copas -->
+  <pattern id="woodcut-green" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+    <rect width="8" height="8" fill="#7A8C3A"/>
+    <line x1="0" y1="0" x2="8" y2="0" stroke="#4A5C2A" stroke-width="1.5" opacity="0.4"/>
+    <line x1="0" y1="4" x2="8" y2="4" stroke="#9BA84A" stroke-width="0.8" opacity="0.3"/>
+  </pattern>
+  <pattern id="woodcut-dark" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+    <rect width="8" height="8" fill="#4A5C2A"/>
+    <line x1="0" y1="0" x2="8" y2="0" stroke="#3A4A1A" stroke-width="1.8" opacity="0.35"/>
+    <line x1="0" y1="5" x2="8" y2="5" stroke="#6A7C3A" stroke-width="0.6" opacity="0.25"/>
+  </pattern>
+  <pattern id="woodcut-light" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+    <rect width="7" height="7" fill="#9BA84A"/>
+    <line x1="0" y1="0" x2="7" y2="0" stroke="#7A8C3A" stroke-width="1.2" opacity="0.35"/>
+    <line x1="0" y1="3.5" x2="7" y2="3.5" stroke="#B0C050" stroke-width="0.5" opacity="0.2"/>
+  </pattern>
+  <pattern id="woodcut-trunk" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(80)">
+    <rect width="5" height="5" fill="#6B4A32"/>
+    <line x1="0" y1="0" x2="5" y2="0" stroke="#D4654A" stroke-width="1" opacity="0.3"/>
+    <line x1="0" y1="2.5" x2="5" y2="2.5" stroke="#4A3222" stroke-width="0.8" opacity="0.3"/>
+  </pattern>
+  <pattern id="woodcut-trunk-dark" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(85)">
+    <rect width="5" height="5" fill="#4A3222"/>
+    <line x1="0" y1="0" x2="5" y2="0" stroke="#3A2E28" stroke-width="1.2" opacity="0.3"/>
+    <line x1="0" y1="2.5" x2="5" y2="2.5" stroke="#6B4A32" stroke-width="0.6" opacity="0.25"/>
+  </pattern>
+
+  <!-- Paisagem em blocos (estilo guache/pinceladas) -->
+  <pattern id="field-light" width="20" height="12" patternUnits="userSpaceOnUse">
+    <rect width="20" height="12" fill="#B8C87A"/>
+    <rect x="0" y="0" width="20" height="3" fill="#A0B868" opacity="0.5"/>
+    <rect x="0" y="6" width="20" height="2" fill="#C8D88A" opacity="0.4"/>
+  </pattern>
+  <pattern id="field-mid" width="18" height="10" patternUnits="userSpaceOnUse">
+    <rect width="18" height="10" fill="#8A9C5A"/>
+    <rect x="0" y="0" width="18" height="2.5" fill="#7A8C4A" opacity="0.5"/>
+    <rect x="0" y="5" width="18" height="2" fill="#9AAC6A" opacity="0.4"/>
+  </pattern>
+
+  <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2AABB3" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#1A6B72" stop-opacity="0.25"/>
+  </linearGradient>
+</defs>
+
+
+<!-- ==========================================================
+  SEÇÃO 1: CABEÇALHO — Título + Árvores
+  Para trocar o título, edite os <text> abaixo
+========================================================== -->
+
+<rect width="680" height="500" fill="#F2EDE4"/>
+
+<!-- Curvas de nível no topo -->
+<g opacity="0.22">
+  <path d="M0 40 Q85 25 170 40 Q255 55 340 40 Q425 25 510 40 Q595 55 680 40" fill="none" stroke="#2AABB3" stroke-width="2.8"/>
+  <path d="M0 68 Q85 53 170 68 Q255 83 340 68 Q425 53 510 68 Q595 83 680 68" fill="none" stroke="#2AABB3" stroke-width="2.4"/>
+  <path d="M0 96 Q85 81 170 96 Q255 111 340 96 Q425 81 510 96 Q595 111 680 96" fill="none" stroke="#2AABB3" stroke-width="2"/>
+  <path d="M0 124 Q85 109 170 124 Q255 139 340 124 Q425 109 510 124 Q595 139 680 124" fill="none" stroke="#2AABB3" stroke-width="1.6"/>
+  <path d="M0 152 Q85 137 170 152 Q255 167 340 152 Q425 137 510 152 Q595 167 680 152" fill="none" stroke="#2AABB3" stroke-width="1.2"/>
+</g>
+
+<!-- Sol -->
+<circle cx="560" cy="80" r="40" fill="#D4654A" opacity="0.15"/>
+<circle cx="560" cy="80" r="22" fill="#D4654A" opacity="0.1"/>
+
+<!-- ===== ÁRVORES estilo colagem/xilogravura ===== -->
+<!-- Para substituir por imagens, troque cada <g class="arvore-...">
+     por: <image href="sua-imagem.png" x="..." y="..." width="..." height="..."/>  -->
+
+<!-- ÁRVORE 1 (esquerda) — tronco ramificado + copa angular -->
+<g class="arvore-1">
+  <!-- Tronco com ramos -->
+  <path d="M45 480 L40 420 L35 390 Q30 370 25 365" fill="url(#woodcut-trunk)" stroke="none"/>
+  <path d="M45 480 L50 420 L48 400 Q55 375 60 365" fill="url(#woodcut-trunk)" stroke="none"/>
+  <path d="M38 420 Q28 395 20 385" fill="none" stroke="url(#woodcut-trunk)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M50 425 Q60 400 68 388" fill="none" stroke="url(#woodcut-trunk)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M44 400 L42 370" fill="none" stroke="url(#woodcut-trunk)" stroke-width="7" stroke-linecap="round"/>
+  <!-- Copa — formas angulares sobrepostas -->
+  <polygon points="5,370 30,320 55,305 80,315 90,355 65,380 20,385" fill="url(#woodcut-green)"/>
+  <polygon points="15,355 40,310 65,300 85,320 75,365 35,375" fill="url(#woodcut-dark)" opacity="0.7"/>
+  <polygon points="30,340 50,305 75,310 80,340 55,365" fill="url(#woodcut-light)" opacity="0.6"/>
+</g>
+
+<!-- ÁRVORE 2 (centro-esquerda) — copa larga e baixa -->
+<g class="arvore-2">
+  <path d="M155 480 L150 410 Q145 390 140 380" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M155 480 L160 415 Q168 395 175 385" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M152 430 Q148 410 142 400" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M158 420 Q165 405 172 395" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="4.5" stroke-linecap="round"/>
+  <polygon points="100,390 130,345 160,330 190,340 210,370 195,400 110,405" fill="url(#woodcut-dark)"/>
+  <polygon points="115,380 145,340 175,335 200,355 185,395 125,398" fill="url(#woodcut-green)" opacity="0.75"/>
+  <polygon points="130,370 155,340 180,345 190,370 160,390" fill="url(#woodcut-light)" opacity="0.5"/>
+</g>
+
+<!-- ÁRVORE 3 (centro-direita) — alta, copa orgânica -->
+<g class="arvore-3">
+  <path d="M500 480 L495 400 Q490 370 485 355" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M500 480 L505 405 Q512 375 518 360" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M497 420 Q488 395 480 380" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M504 415 Q515 390 522 375" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Copa grande -->
+  <polygon points="455,365 475,310 500,290 530,300 548,340 540,380 465,385" fill="url(#woodcut-green)"/>
+  <polygon points="470,355 490,305 520,295 540,320 530,370 475,375" fill="url(#woodcut-dark)" opacity="0.65"/>
+  <polygon points="485,345 505,300 530,310 535,350 510,370" fill="url(#woodcut-light)" opacity="0.55"/>
+  <!-- Folha solta -->
+  <polygon points="540,330 555,315 560,335 548,340" fill="url(#woodcut-light)" opacity="0.4"/>
+</g>
+
+<!-- ÁRVORE 4 (extrema direita) — menor -->
+<g class="arvore-4">
+  <path d="M630 480 L625 420 Q620 400 615 390" fill="none" stroke="url(#woodcut-trunk)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M630 480 L635 425 Q640 408 645 398" fill="none" stroke="url(#woodcut-trunk)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M628 435 Q625 415 620 405" fill="none" stroke="url(#woodcut-trunk)" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="598,400 615,360 635,350 658,362 665,395 645,415 605,418" fill="url(#woodcut-green)"/>
+  <polygon points="610,392 625,358 648,355 660,378 645,408 618,410" fill="url(#woodcut-light)" opacity="0.6"/>
+</g>
+
+<!-- BANANEIRA (centro) — folhas longas angulares -->
+<g class="bananeira">
+  <path d="M330 480 L328 425" fill="none" stroke="#6B4A32" stroke-width="5" stroke-linecap="round"/>
+  <path d="M328 430 Q310 408 300 415 Q315 420 328 430" fill="#7A8C3A" opacity="0.7"/>
+  <path d="M328 430 Q346 405 356 412 Q342 418 328 430" fill="#9BA84A" opacity="0.6"/>
+  <path d="M328 420 Q308 395 298 405 Q314 408 328 420" fill="#4A5C2A" opacity="0.65"/>
+  <path d="M328 420 Q348 392 358 400 Q344 406 328 420" fill="#7A8C3A" opacity="0.55"/>
+</g>
+
+<!-- Chão / linha de terra -->
+<path d="M0 468 Q80 455 160 462 Q240 448 340 458 Q440 445 540 455 Q620 448 680 458 L680 500 L0 500Z" fill="#5A4A3A" opacity="0.35"/>
+
+<!-- ===== TÍTULO — bem no topo, sobre as árvores ===== -->
+<rect x="80" y="18" width="520" height="230" rx="8" fill="#F2EDE4" opacity="0.88"/>
+<text x="340" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#2AABB3" letter-spacing="6">CONVITE</text>
+<text x="340" y="90" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#3A2E28">Aula NB7</text>
+<text x="340" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#3A2E28">Acampamento Marielle Vive</text>
+<line x1="260" y1="146" x2="420" y2="146" stroke="#2AABB3" stroke-width="1.2" opacity="0.35"/>
+<text x="340" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#5A4A3A" font-style="italic">Solo vivo, água que brota:</text>
+<text x="340" y="198" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#5A4A3A" font-style="italic">a agrofloresta como resposta às mudanças climáticas</text>
+<text x="340" y="236" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#2AABB3" letter-spacing="2">Valinhos – SP</text>
+
+<!-- Textura granulada sobre cabeçalho -->
+<rect width="680" height="500" fill="url(#speckle)" opacity="0.5"/>
+
+
+<!-- ==========================================================
+  SEÇÃO 2: SÁBADO — MANHÃ
+  Edite os textos de horário e atividade
+========================================================== -->
+
+<rect x="0" y="500" width="680" height="150" fill="#F2EDE4"/>
+<rect x="55" y="514" width="570" height="126" fill="none" stroke="#2AABB3" stroke-width="1" opacity="0.25"/>
+
+<text x="80" y="544" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#3A2E28" letter-spacing="3">SÁBADO — MANHÃ</text>
+<line x1="80" y1="552" x2="250" y2="552" stroke="#D4654A" stroke-width="2" opacity="0.45"/>
+
+<text x="80" y="577" font-family="Georgia, serif" font-size="12" fill="#3A2E28"><tspan font-weight="700" fill="#D4654A">08h30</tspan><tspan dx="10">Café</tspan></text>
+<text x="80" y="597" font-family="Georgia, serif" font-size="12" fill="#3A2E28"><tspan font-weight="700" fill="#D4654A">09h00</tspan><tspan dx="10">Contextualização sobre o Marielle</tspan></text>
+<text x="145" y="614" font-family="Georgia, serif" font-size="11" fill="#5A4A3A" opacity="0.65">Mapa de antes e depois do uso do solo — Cintia</text>
+<text x="80" y="632" font-family="Georgia, serif" font-size="12" fill="#3A2E28"><tspan font-weight="700" fill="#D4654A">10h15</tspan><tspan dx="10">Estações do Solo (Ana Primavesi) — 3 rotativas</tspan></text>
+
+
+<!-- ==========================================================
+  SEÇÃO 3: PAISAGEM AGRÍCOLA — Curvas de nível + Pessoas
+  Estilo guache em blocos (como a referência da paisagem)
+========================================================== -->
+
+<rect x="0" y="650" width="680" height="300" fill="#E8DCC8"/>
+
+<!-- Paisagem em blocos de verde (estilo da referência guache) -->
+<g opacity="0.85">
+  <!-- Faixas de campo em perspectiva -->
+  <rect x="0" y="850" width="680" height="40" fill="#8A9C5A" opacity="0.5"/>
+  <rect x="0" y="830" width="680" height="25" fill="#A0B060" opacity="0.45"/>
+  <rect x="0" y="808" width="680" height="28" fill="#7A8C4A" opacity="0.5"/>
+  <rect x="0" y="788" width="680" height="25" fill="#9BA84A" opacity="0.4"/>
+  <rect x="0" y="768" width="680" height="25" fill="#6A7C3A" opacity="0.45"/>
+  <rect x="0" y="748" width="680" height="25" fill="#B8C87A" opacity="0.35"/>
+  <rect x="0" y="728" width="680" height="25" fill="#8A9C5A" opacity="0.4"/>
+  <rect x="0" y="708" width="680" height="25" fill="#A0B060" opacity="0.35"/>
+  <rect x="0" y="688" width="680" height="25" fill="#7A8C4A" opacity="0.3"/>
+  <rect x="0" y="668" width="680" height="25" fill="#9BA84A" opacity="0.25"/>
+  <rect x="0" y="650" width="680" height="22" fill="#B8C87A" opacity="0.2"/>
+
+  <!-- Variações de cor em blocos (como na pintura) -->
+  <rect x="0" y="830" width="150" height="20" fill="#6A7C3A" opacity="0.3"/>
+  <rect x="200" y="810" width="180" height="18" fill="#4A5C2A" opacity="0.25"/>
+  <rect x="420" y="845" width="140" height="15" fill="#5A6C2A" opacity="0.3"/>
+  <rect x="80" y="770" width="120" height="18" fill="#4A5C2A" opacity="0.2"/>
+  <rect x="350" y="750" width="160" height="18" fill="#6A7C3A" opacity="0.2"/>
+  <rect x="520" y="790" width="160" height="18" fill="#4A5C2A" opacity="0.25"/>
+  <rect x="0" y="730" width="200" height="18" fill="#6A7C3A" opacity="0.15"/>
+  <rect x="300" y="710" width="180" height="18" fill="#5A6C2A" opacity="0.15"/>
+  <rect x="500" y="770" width="80" height="22" fill="#3A4A1A" opacity="0.2"/>
+  <rect x="140" y="850" width="100" height="15" fill="#3A4A1A" opacity="0.2"/>
+</g>
+
+<!-- Curvas de nível tracejadas sobre a paisagem -->
+<g opacity="0.3">
+  <path d="M30 710 Q120 698 220 708 Q340 695 460 705 Q560 697 650 708" fill="none" stroke="#3A2E28" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <path d="M30 745 Q130 733 230 743 Q350 730 470 740 Q570 732 650 743" fill="none" stroke="#3A2E28" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <path d="M30 780 Q140 768 240 778 Q360 765 480 775 Q580 767 650 778" fill="none" stroke="#3A2E28" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <path d="M30 815 Q150 803 250 813 Q370 800 490 810 Q590 802 650 813" fill="none" stroke="#3A2E28" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <path d="M30 850 Q160 838 260 848 Q380 835 500 845 Q600 837 650 848" fill="none" stroke="#3A2E28" stroke-width="1.5" stroke-dasharray="8 5"/>
+</g>
+
+<!-- ===== PESSOAS NA PAISAGEM ===== -->
+<!-- Estilo colagem: terracota (#D4654A) para pele, formas simples -->
+
+<!-- Pessoa 1: cavando com enxada -->
+<g transform="translate(110,710)">
+  <ellipse cx="0" cy="-8" rx="10" ry="10" fill="#D4654A" opacity="0.8"/>
+  <path d="M-5 -15 Q0 -22 5 -15" fill="#E8DCC8" opacity="0.5"/>
+  <ellipse cx="0" cy="-18" rx="12" ry="3.5" fill="#E8DCC8" opacity="0.4"/>
+  <path d="M-9 2 L-12 50 L12 50 L9 2Z" fill="#E8DCC8" opacity="0.6"/>
+  <rect x="-12" y="50" width="8" height="30" fill="#3A2E28" opacity="0.4"/>
+  <rect x="4" y="50" width="8" height="30" fill="#3A2E28" opacity="0.4"/>
+  <path d="M-9 10 Q-25 25 -30 45" fill="none" stroke="#D4654A" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M9 10 Q22 25 28 42" fill="none" stroke="#D4654A" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="-30" y1="45" x2="-28" y2="78" stroke="#3A2E28" stroke-width="2.5" opacity="0.5"/>
+  <path d="M-34 73 L-22 73 L-24 85 L-32 85Z" fill="#888" opacity="0.4"/>
+</g>
+
+<!-- Pessoa 2: agachada mexendo no solo -->
+<g transform="translate(300,730)">
+  <ellipse cx="0" cy="-5" rx="9" ry="9" fill="#D4654A" opacity="0.8"/>
+  <path d="M-7 -11 Q0 -18 7 -11" fill="#3A2E28" opacity="0.35"/>
+  <path d="M-8 4 L-12 42 L12 42 L8 4Z" fill="#D4654A" opacity="0.35"/>
+  <path d="M-12 42 Q-16 54 -14 62" fill="none" stroke="#D4654A" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+  <path d="M12 42 Q16 54 14 62" fill="none" stroke="#D4654A" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+  <path d="M-8 15 Q-22 28 -26 42" fill="none" stroke="#D4654A" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M8 15 Q22 28 26 42" fill="none" stroke="#D4654A" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+  <circle cx="-26" cy="44" r="3.5" fill="#D4654A" opacity="0.5"/>
+  <circle cx="26" cy="44" r="3.5" fill="#D4654A" opacity="0.5"/>
+  <circle cx="-20" cy="52" r="2" fill="#2AABB3" opacity="0.35"/>
+  <circle cx="20" cy="50" r="1.8" fill="#2AABB3" opacity="0.3"/>
+</g>
+
+<!-- Pessoa 3: em pé com ferramenta -->
+<g transform="translate(480,700)">
+  <ellipse cx="0" cy="-8" rx="9" ry="9" fill="#D4654A" opacity="0.8"/>
+  <ellipse cx="0" cy="-15" rx="12" ry="3.5" fill="#E8DCC8" opacity="0.4"/>
+  <path d="M-4 -15 Q0 -22 4 -15" fill="#E8DCC8" opacity="0.35"/>
+  <path d="M-8 2 L-9 55 L9 55 L8 2Z" fill="#4A5C2A" opacity="0.4"/>
+  <rect x="-9" y="55" width="6" height="35" fill="#3A2E28" opacity="0.35"/>
+  <rect x="3" y="55" width="6" height="35" fill="#3A2E28" opacity="0.35"/>
+  <path d="M8 10 Q24 -2 32 -18" fill="none" stroke="#D4654A" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <line x1="32" y1="-18" x2="40" y2="-32" stroke="#3A2E28" stroke-width="2.5" opacity="0.5"/>
+  <path d="M37 -34 L47 -30 L44 -24 L36 -28Z" fill="#888" opacity="0.4"/>
+</g>
+
+<!-- Pessoa 4: jogando bomba de sementes -->
+<g transform="translate(580,750)">
+  <ellipse cx="0" cy="-6" rx="8.5" ry="8.5" fill="#D4654A" opacity="0.8"/>
+  <path d="M-5 -12 Q0 -17 5 -12" fill="#3A2E28" opacity="0.3"/>
+  <path d="M-7 3 L-8 45 L8 45 L7 3Z" fill="#E8DCC8" opacity="0.55"/>
+  <path d="M7 10 Q20 -2 28 -10" fill="none" stroke="#D4654A" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <circle cx="32" cy="-14" r="4" fill="#5A7A3A" opacity="0.5"/>
+  <circle cx="38" cy="-8" r="3.5" fill="#7A8C3A" opacity="0.4"/>
+  <rect x="-8" y="45" width="6" height="28" fill="#3A2E28" opacity="0.35"/>
+  <rect x="2" y="45" width="6" height="28" fill="#3A2E28" opacity="0.35"/>
+</g>
+
+<!-- Pessoa 5: com cartas/jogo da memória -->
+<g transform="translate(200,780)">
+  <ellipse cx="0" cy="-5" rx="8" ry="8" fill="#D4654A" opacity="0.8"/>
+  <path d="M-6 3 L-7 32 L7 32 L6 3Z" fill="#2AABB3" opacity="0.3"/>
+  <path d="M-7 32 Q-12 44 -10 52" fill="none" stroke="#D4654A" stroke-width="5.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M7 32 Q12 44 10 52" fill="none" stroke="#D4654A" stroke-width="5.5" stroke-linecap="round" opacity="0.55"/>
+  <rect x="-20" y="52" width="9" height="7" rx="1" fill="#E8DCC8" stroke="#3A2E28" stroke-width="0.5" opacity="0.5"/>
+  <rect x="-8" y="54" width="9" height="7" rx="1" fill="#E8DCC8" stroke="#3A2E28" stroke-width="0.5" opacity="0.5"/>
+  <rect x="6" y="51" width="9" height="7" rx="1" fill="#E8DCC8" stroke="#3A2E28" stroke-width="0.5" opacity="0.5"/>
+</g>
+
+<!-- Mudinhas brotando -->
+<g opacity="0.5">
+  <line x1="145" y1="790" x2="145" y2="772" stroke="#3A2E28" stroke-width="1.2"/>
+  <path d="M145 776 Q138 768 141 773" fill="#7A8C3A"/>
+  <path d="M145 773 Q152 766 149 771" fill="#9BA84A"/>
+
+  <line x1="400" y1="760" x2="400" y2="744" stroke="#3A2E28" stroke-width="1.2"/>
+  <path d="M400 748 Q393 740 396 745" fill="#7A8C3A"/>
+  <path d="M400 745 Q407 738 404 743" fill="#9BA84A"/>
+</g>
+
+<text x="625" y="940" font-family="Georgia, serif" font-size="10" fill="#3A2E28" opacity="0.35" text-anchor="end" font-style="italic">curvas de nível</text>
+
+<rect x="0" y="650" width="680" height="300" fill="url(#speckle)" opacity="0.3"/>
+
+
+<!-- ==========================================================
+  SEÇÃO 4: ESTAÇÕES DO SOLO
+========================================================== -->
+
+<rect x="0" y="830" width="680" height="150" fill="#F2EDE4" opacity="0.92"/>
+<rect x="55" y="844" width="570" height="126" fill="none" stroke="#D4654A" stroke-width="1" opacity="0.25"/>
+
+<text x="80" y="874" font-family="Georgia, serif" font-size="15" font-weight="600" fill="#3A2E28">Estações do Solo — Ana Primavesi</text>
+<line x1="80" y1="882" x2="340" y2="882" stroke="#2AABB3" stroke-width="1.2" opacity="0.35"/>
+
+<text x="80" y="905" font-family="Georgia, serif" font-size="12" fill="#5A4A3A"><tspan font-weight="700" fill="#D4654A">Estação 1</tspan><tspan> — Sentir o solo + Jogo da memória da Ana</tspan></text>
+<text x="80" y="925" font-family="Georgia, serif" font-size="12" fill="#5A4A3A"><tspan font-weight="700" fill="#D4654A">Estação 2</tspan><tspan> — Infiltração — Rafael Terrada</tspan></text>
+<text x="80" y="945" font-family="Georgia, serif" font-size="12" fill="#5A4A3A"><tspan font-weight="700" fill="#D4654A">Estação 3</tspan><tspan> — Curva de nível + Bomba de sementes — Fujita</tspan></text>
+<text x="80" y="968" font-family="Georgia, serif" font-size="12" fill="#3A2E28"><tspan font-weight="700" fill="#D4654A">12h30</tspan><tspan dx="10">Almoço coletivo</tspan></text>
+
+
+<!-- ==========================================================
+  SEÇÃO 5: CORTE DO SOLO
+========================================================== -->
+
+<rect x="0" y="1100" width="680" height="190" fill="#5A4A3A"/>
+
+<!-- Superfície -->
+<path d="M0 1115 Q80 1107 160 1113 Q240 1103 340 1110 Q440 1101 540 1109 Q620 1103 680 1111 L680 1148 Q600 1156 520 1150 Q440 1160 360 1152 Q280 1162 200 1154 Q120 1160 60 1152 Q30 1156 0 1150Z" fill="#3A2E28" opacity="0.5"/>
+
+<!-- Folhinhas -->
+<path d="M80 1113 Q85 1109 90 1113 Q86 1115 80 1113Z" fill="#D4654A" opacity="0.25"/>
+<path d="M350 1105 Q356 1100 362 1105 Q357 1108 350 1105Z" fill="#D4654A" opacity="0.2"/>
+<path d="M500 1109 Q505 1104 510 1109 Q506 1112 500 1109Z" fill="#9BA84A" opacity="0.2"/>
+
+<!-- Minhocas -->
+<path d="M120 1145 Q128 1138 136 1142 Q144 1136 152 1140" fill="none" stroke="#D4654A" stroke-width="2.2" stroke-linecap="round" opacity="0.3"/>
+<path d="M400 1155 Q408 1148 416 1152 Q424 1146 430 1150" fill="none" stroke="#D4654A" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+
+<!-- Raízes -->
+<path d="M100 1120 L95 1170 L88 1210 M95 1170 L108 1200" fill="none" stroke="#E8DCC8" stroke-width="1" opacity="0.15"/>
+<path d="M280 1118 L275 1165 L268 1205 M275 1165 L288 1195" fill="none" stroke="#E8DCC8" stroke-width="1" opacity="0.15"/>
+<path d="M460 1120 L455 1168 L448 1208 M455 1168 L468 1198" fill="none" stroke="#E8DCC8" stroke-width="1" opacity="0.15"/>
+
+<!-- Rede micorrízica -->
+<path d="M95 1195 Q140 1210 180 1200 Q230 1215 275 1203 Q320 1217 380 1205 Q430 1220 455 1207 Q500 1221 560 1209" fill="none" stroke="#2AABB3" stroke-width="0.8" opacity="0.18" stroke-dasharray="2 4"/>
+
+<!-- Solo profundo -->
+<rect x="0" y="1220" width="680" height="70" fill="#3A2E28" opacity="0.4"/>
+
+<text x="40" y="1135" font-family="Georgia, serif" font-size="9" fill="#E8DCC8" opacity="0.35" font-style="italic">matéria orgânica</text>
+<text x="500" y="1188" font-family="Georgia, serif" font-size="9" fill="#2AABB3" opacity="0.25" font-style="italic">rede micorrízica</text>
+
+
+<!-- ==========================================================
+  SEÇÃO 6: SÁBADO — TARDE
+========================================================== -->
+
+<rect x="0" y="1170" width="680" height="170" fill="#F2EDE4" opacity="0.92"/>
+<rect x="55" y="1184" width="570" height="145" fill="none" stroke="#2AABB3" stroke-width="1" opacity="0.25"/>
+
+<text x="80" y="1214" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#3A2E28" letter-spacing="3">SÁBADO — TARDE</text>
+<line x1="80" y1="1222" x2="240" y2="1222" stroke="#D4654A" stroke-width="2" opacity="0.45"/>
+
+<text x="80" y="1247" font-family="Georgia, serif" font-size="12" fill="#3A2E28"><tspan font-weight="700" fill="#D4654A">14h00</tspan><tspan dx="10">Palestra: Mudanças climáticas e justiça climática</tspan></text>
+<text x="145" y="1264" font-family="Georgia, serif" font-size="11" fill="#5A4A3A" opacity="0.65">NB7</text>
+<text x="80" y="1287" font-family="Georgia, serif" font-size="12" fill="#3A2E28"><tspan font-weight="700" fill="#D4654A">15h30</tspan><tspan dx="10">Produção de tinta + Síntese em desenho</tspan></text>
+<text x="145" y="1304" font-family="Georgia, serif" font-size="11" fill="#5A4A3A" opacity="0.65">Ana, Julia e Ana ProSemeia</text>
+<text x="80" y="1327" font-family="Georgia, serif" font-size="12" fill="#3A2E28"><tspan font-weight="700" fill="#D4654A">19h00</tspan><tspan dx="10">Noite cultural</tspan></text>
+
+
+<!-- ==========================================================
+  SEÇÃO 7: SUBSOLO / LENÇOL FREÁTICO
+========================================================== -->
+
+<rect x="0" y="1460" width="680" height="260" fill="#3A2E28"/>
+
+<!-- Rochas -->
+<ellipse cx="100" cy="1565" rx="30" ry="10" fill="#5A4A3A" opacity="0.35"/>
+<ellipse cx="300" cy="1560" rx="40" ry="12" fill="#5A4A3A" opacity="0.3"/>
+<ellipse cx="500" cy="1568" rx="35" ry="10" fill="#5A4A3A" opacity="0.35"/>
+
+<!-- Lençol freático -->
+<path d="M0 1585 Q100 1573 200 1583 Q300 1567 400 1580 Q500 1565 600 1577 Q650 1571 680 1580 L680 1720 L0 1720Z" fill="url(#waterGrad)"/>
+
+<!-- Gotas d'água -->
+<circle cx="80" cy="1610" r="3.5" fill="#2AABB3" opacity="0.25"/>
+<circle cx="160" cy="1625" r="4" fill="#2AABB3" opacity="0.2"/>
+<circle cx="250" cy="1600" r="3.5" fill="#2AABB3" opacity="0.25"/>
+<circle cx="340" cy="1620" r="4.5" fill="#2AABB3" opacity="0.18"/>
+<circle cx="420" cy="1605" r="3" fill="#2AABB3" opacity="0.25"/>
+<circle cx="500" cy="1630" r="4" fill="#2AABB3" opacity="0.2"/>
+<circle cx="580" cy="1615" r="3.5" fill="#2AABB3" opacity="0.25"/>
+
+<!-- Infiltração -->
+<path d="M150 1470 L148 1530 L146 1585" fill="none" stroke="#2AABB3" stroke-width="1.5" opacity="0.18" stroke-dasharray="5 8"/>
+<path d="M340 1470 L338 1530 L336 1585" fill="none" stroke="#2AABB3" stroke-width="1.5" opacity="0.18" stroke-dasharray="5 8"/>
+<path d="M530 1470 L528 1530 L526 1585" fill="none" stroke="#2AABB3" stroke-width="1.5" opacity="0.18" stroke-dasharray="5 8"/>
+
+<text x="40" y="1495" font-family="Georgia, serif" font-size="10" fill="#2AABB3" opacity="0.4" font-style="italic">infiltração</text>
+<text x="40" y="1600" font-family="Georgia, serif" font-size="10" fill="#2AABB3" opacity="0.35" font-style="italic">lençol freático</text>
+<text x="40" y="1660" font-family="Georgia, serif" font-size="10" fill="#2AABB3" opacity="0.3" font-style="italic">aquífero</text>
+
+
+<!-- ==========================================================
+  SEÇÃO 8: PAISAGEM DOMINGO — Nascente
+========================================================== -->
+
+<rect x="0" y="1720" width="680" height="220" fill="#E8DCC8"/>
+
+<!-- Céu claro -->
+<rect x="0" y="1720" width="680" height="80" fill="#C8D8D0" opacity="0.3"/>
+
+<!-- Sol da manhã -->
+<circle cx="560" cy="1750" r="30" fill="#D4654A" opacity="0.1"/>
+
+<!-- Colinas com blocos de verde -->
+<path d="M0 1830 Q80 1810 180 1825 Q300 1800 420 1820 Q540 1805 680 1825 L680 1870 L0 1870Z" fill="#8A9C5A" opacity="0.35"/>
+<path d="M0 1845 Q100 1830 200 1840 Q320 1825 440 1838 Q560 1825 680 1842 L680 1880 L0 1880Z" fill="#7A8C4A" opacity="0.3"/>
+
+<!-- Árvores ao redor da nascente (estilo colagem) -->
+<g class="arvore-nascente-1">
+  <path d="M270 1870 L268 1830 Q265 1818 260 1812" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M270 1840 Q262 1825 256 1818" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="240,1822 258,1790 278,1785 290,1800 285,1830 248,1835" fill="url(#woodcut-green)" opacity="0.7"/>
+  <polygon points="250,1815 265,1792 282,1790 288,1810 272,1828" fill="url(#woodcut-dark)" opacity="0.5"/>
+</g>
+<g class="arvore-nascente-2">
+  <path d="M408 1868 L406 1825 Q410 1812 414 1805" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M408 1835 Q414 1820 418 1812" fill="none" stroke="url(#woodcut-trunk-dark)" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="385,1818 400,1782 420,1775 438,1790 432,1825 392,1830" fill="url(#woodcut-green)" opacity="0.65"/>
+  <polygon points="395,1810 410,1785 428,1782 435,1805 418,1822" fill="url(#woodcut-light)" opacity="0.45"/>
+</g>
+
+<!-- Nascente / mina -->
+<circle cx="340" cy="1865" r="14" fill="#2AABB3" opacity="0.25"/>
+<circle cx="340" cy="1865" r="24" fill="none" stroke="#2AABB3" stroke-width="1.5" opacity="0.18"/>
+<circle cx="340" cy="1865" r="34" fill="none" stroke="#2AABB3" stroke-width="1" opacity="0.1"/>
+<path d="M318 1868 Q298 1875 278 1884 Q258 1893 238 1905" fill="none" stroke="#2AABB3" stroke-width="2" opacity="0.2" stroke-linecap="round"/>
+<path d="M362 1868 Q382 1875 402 1884 Q422 1893 442 1905" fill="none" stroke="#2AABB3" stroke-width="1.5" opacity="0.15" stroke-linecap="round"/>
+
+<!-- Pessoa 6: caminhando -->
+<g transform="translate(195,1845)">
+  <ellipse cx="0" cy="-6" rx="7.5" ry="7.5" fill="#D4654A" opacity="0.8"/>
+  <path d="M-6 2 L-7 35 L7 35 L6 2Z" fill="#E8DCC8" opacity="0.55"/>
+  <rect x="-7" y="35" width="5" height="16" fill="#3A2E28" opacity="0.35"/>
+  <rect x="2" y="35" width="5" height="16" fill="#3A2E28" opacity="0.35"/>
+</g>
+
+<!-- Pessoa 7: jogando semente -->
+<g transform="translate(465,1840)">
+  <ellipse cx="0" cy="-6" rx="8" ry="8" fill="#D4654A" opacity="0.8"/>
+  <path d="M-5 -12 Q0 -17 5 -12" fill="#3A2E28" opacity="0.3"/>
+  <path d="M-7 3 L-8 38 L8 38 L7 3Z" fill="#2AABB3" opacity="0.25"/>
+  <path d="M7 10 Q20 0 28 -8" fill="none" stroke="#D4654A" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="32" cy="-12" r="3.5" fill="#5A7A3A" opacity="0.45"/>
+  <rect x="-8" y="38" width="5" height="14" fill="#3A2E28" opacity="0.3"/>
+  <rect x="3" y="38" width="5" height="14" fill="#3A2E28" opacity="0.3"/>
+</g>
+
+<text x="340" y="1930" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#3A2E28" opacity="0.35" font-style="italic">nascente / mina</text>
+
+<rect x="0" y="1720" width="680" height="220" fill="url(#speckle)" opacity="0.3"/>
+
+
+<!-- ==========================================================
+  SEÇÃO 9: DOMINGO
+========================================================== -->
+
+<rect x="0" y="1820" width="680" height="150" fill="#F2EDE4" opacity="0.92"/>
+<rect x="55" y="1834" width="570" height="125" fill="none" stroke="#2AABB3" stroke-width="1" opacity="0.25"/>
+
+<text x="80" y="1864" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#3A2E28" letter-spacing="3">DOMINGO</text>
+<line x1="80" y1="1872" x2="180" y2="1872" stroke="#D4654A" stroke-width="2" opacity="0.45"/>
+
+<text x="80" y="1897" font-family="Georgia, serif" font-size="12" fill="#3A2E28"><tspan font-weight="700" fill="#D4654A">08h30</tspan><tspan dx="10">Caminhada pela mina</tspan></text>
+<text x="145" y="1914" font-family="Georgia, serif" font-size="11" fill="#5A4A3A" opacity="0.65">Fujita + Kelvin — jogar as bombas de sementes ao redor da mina</text>
+<text x="80" y="1937" font-family="Georgia, serif" font-size="12" fill="#3A2E28"><tspan font-weight="700" fill="#D4654A">10h30</tspan><tspan dx="10">Mandala + Finalização — Síntese coletiva</tspan></text>
+<text x="145" y="1954" font-family="Georgia, serif" font-size="11" fill="#5A4A3A" opacity="0.65">NB7 + Fujita + Kelvin</text>
+
+
+<!-- ==========================================================
+  SEÇÃO 10: RODAPÉ
+  Edite "O que trazer", créditos e citação
+========================================================== -->
+
+<rect x="0" y="2090" width="680" height="1390" fill="#3A2E28"/>
+
+<!-- Mandala decorativa -->
+<circle cx="340" cy="2210" r="80" fill="none" stroke="#2AABB3" stroke-width="0.8" opacity="0.1"/>
+<circle cx="340" cy="2210" r="60" fill="none" stroke="#2AABB3" stroke-width="0.6" opacity="0.08"/>
+<circle cx="340" cy="2210" r="40" fill="none" stroke="#D4654A" stroke-width="0.5" opacity="0.06"/>
+<circle cx="340" cy="2210" r="20" fill="none" stroke="#2AABB3" stroke-width="0.4" opacity="0.05"/>
+
+<!-- Curvas decorativas -->
+<g opacity="0.08">
+  <path d="M0 2110 Q85 2098 170 2110 Q255 2122 340 2110 Q425 2098 510 2110 Q595 2122 680 2110" fill="none" stroke="#2AABB3" stroke-width="2"/>
+  <path d="M0 2130 Q85 2118 170 2130 Q255 2142 340 2130 Q425 2118 510 2130 Q595 2142 680 2130" fill="none" stroke="#2AABB3" stroke-width="1.5"/>
+</g>
+
+<!-- Faixa de destaque "O QUE TRAZER" -->
+<rect x="60" y="2120" width="560" height="30" rx="3" fill="#D4654A" opacity="0.2"/>
+<text x="340" y="2142" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#E8DCC8" letter-spacing="5">🎒 O QUE TRAZER</text>
+<line x1="220" y1="2155" x2="460" y2="2155" stroke="#D4654A" stroke-width="1.5" opacity="0.4"/>
+
+<!-- Aviso: vamos acampar! -->
+<text x="340" y="2175" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#2AABB3" opacity="0.8" font-style="italic">Vamos acampar no Acampamento Marielle Vive!</text>
+<text x="340" y="2193" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#E8DCC8" opacity="0.6">Prepare-se para dois dias de vivência em campo.</text>
+<text x="340" y="2213" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#E8DCC8" opacity="0.7">As barracas e colchões estão sendo providenciados.</text>
+<text x="340" y="2231" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#E8DCC8" opacity="0.7">Vamos dormir nos espaços coletivos e casas de família.</text>
+
+<!-- Itens individuais -->
+<text x="340" y="2260" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#E8DCC8" opacity="0.85">☀ Chapéu</text>
+<text x="340" y="2285" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#E8DCC8" opacity="0.85">☀ Protetor solar</text>
+<text x="340" y="2310" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#E8DCC8" opacity="0.85">💧 Garrafa d'água</text>
+<text x="340" y="2335" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#E8DCC8" opacity="0.85">👕 Roupa de campo</text>
+<text x="340" y="2360" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#E8DCC8" opacity="0.85">📓 Caderno de anotações</text>
+<text x="340" y="2385" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#E8DCC8" opacity="0.85">👟 Calçado fechado</text>
+<text x="340" y="2410" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#E8DCC8" opacity="0.85">🦟 Repelente</text>
+<text x="340" y="2435" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" fill="#E8DCC8" opacity="0.85">🔋 Carregador portátil (se tiver)</text>
+
+
+
+<!-- ==========================================================
+  SEÇÃO 11: PARTICIPANTES
+  Edite os nomes e datas conforme necessário
+========================================================== -->
+
+<line x1="100" y1="2580" x2="580" y2="2580" stroke="#2AABB3" stroke-width="0.5" opacity="0.12"/>
+
+<text x="340" y="2620" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#E8DCC8" letter-spacing="4" opacity="0.75">PARTICIPANTES</text>
+<line x1="260" y1="2633" x2="420" y2="2633" stroke="#D4654A" stroke-width="1.5" opacity="0.3"/>
+
+<!-- Legenda de equipes -->
+<rect x="145" y="2650" width="12" height="12" rx="2" fill="#7A8C3A" opacity="0.5"/>
+<text x="162" y="2661" font-family="Georgia, serif" font-size="10" fill="#E8DCC8" opacity="0.6">Equipe 1</text>
+<rect x="235" y="2650" width="12" height="12" rx="2" fill="#D4654A" opacity="0.5"/>
+<text x="252" y="2661" font-family="Georgia, serif" font-size="10" fill="#E8DCC8" opacity="0.6">Equipe 2</text>
+<rect x="325" y="2650" width="12" height="12" rx="2" fill="#9B6EC5" opacity="0.5"/>
+<text x="342" y="2661" font-family="Georgia, serif" font-size="10" fill="#E8DCC8" opacity="0.6">ProCampo</text>
+<rect x="425" y="2650" width="12" height="12" rx="2" fill="#C9B84A" opacity="0.5"/>
+<text x="442" y="2661" font-family="Georgia, serif" font-size="10" fill="#E8DCC8" opacity="0.6">Convidados</text>
+
+<!-- ===== CHEGAM DIA 04/11 ===== -->
+<rect x="80" y="2685" width="240" height="28" rx="3" fill="#2AABB3" opacity="0.12"/>
+<text x="200" y="2704" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#2AABB3" opacity="0.7">Chegam dia 04/11</text>
+
+<circle cx="100" cy="2732" r="4" fill="#9B6EC5" opacity="0.5"/>
+<text x="112" y="2736" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Pedro (ProCampo)</text>
+<circle cx="100" cy="2755" r="4" fill="#7A8C3A" opacity="0.5"/>
+<text x="112" y="2759" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Kemely</text>
+<circle cx="100" cy="2778" r="4" fill="#D4654A" opacity="0.5"/>
+<text x="112" y="2782" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Maria Eduarda</text>
+<circle cx="100" cy="2801" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="112" y="2805" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Nori (dorme na casa dela)</text>
+<circle cx="100" cy="2824" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="112" y="2828" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Kézia (dorme na casa dela)</text>
+<circle cx="100" cy="2847" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="112" y="2851" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Lisbet</text>
+<circle cx="100" cy="2870" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="112" y="2874" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Fabi</text>
+<circle cx="100" cy="2893" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="112" y="2897" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Jade</text>
+<circle cx="100" cy="2916" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="112" y="2920" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Natali</text>
+<circle cx="100" cy="2939" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="112" y="2943" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Saulo</text>
+<circle cx="100" cy="2962" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="112" y="2966" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Fernando</text>
+
+<!-- ===== CHEGAM DIA 05/11 ===== -->
+<rect x="360" y="2685" width="240" height="28" rx="3" fill="#2AABB3" opacity="0.12"/>
+<text x="480" y="2704" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#2AABB3" opacity="0.7">Chegam dia 05/11</text>
+
+<circle cx="380" cy="2732" r="4" fill="#7A8C3A" opacity="0.5"/>
+<text x="392" y="2736" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Luis Henrique</text>
+<circle cx="380" cy="2755" r="4" fill="#7A8C3A" opacity="0.5"/>
+<text x="392" y="2759" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Brenda</text>
+<circle cx="380" cy="2778" r="4" fill="#D4654A" opacity="0.5"/>
+<text x="392" y="2782" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Luan</text>
+<circle cx="380" cy="2801" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="2805" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Thais</text>
+<circle cx="380" cy="2824" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="2828" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Henrick</text>
+<circle cx="380" cy="2847" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="2851" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Ana Laura</text>
+<circle cx="380" cy="2870" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="2874" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Luisa</text>
+<circle cx="380" cy="2893" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="2897" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Laila</text>
+<circle cx="380" cy="2916" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="2920" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Matheus</text>
+<circle cx="380" cy="2939" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="2943" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Larissa</text>
+<circle cx="380" cy="2962" r="4" fill="#9B6EC5" opacity="0.5"/>
+<text x="392" y="2966" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Julia (ProCampo)</text>
+<circle cx="380" cy="2985" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="2989" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Vivian</text>
+<circle cx="380" cy="3008" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="3012" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Rianna</text>
+<circle cx="380" cy="3031" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="3035" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Yohanna</text>
+<circle cx="380" cy="3054" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="3058" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Geovanne</text>
+<circle cx="380" cy="3077" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="3081" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">João</text>
+<circle cx="380" cy="3100" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="3104" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Julia</text>
+<circle cx="380" cy="3123" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="3127" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Felipe</text>
+<circle cx="380" cy="3146" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="3150" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Alvaro</text>
+<circle cx="380" cy="3169" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="3173" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Ana</text>
+<circle cx="380" cy="3192" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="3196" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Duda</text>
+<circle cx="380" cy="3215" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="392" y="3219" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Joao Vitor</text>
+
+<!-- ===== CONVIDADOS ===== -->
+<rect x="80" y="3250" width="520" height="28" rx="3" fill="#C9B84A" opacity="0.1"/>
+<text x="340" y="3269" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#C9B84A" opacity="0.7">Convidados</text>
+
+<circle cx="140" cy="3300" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="152" y="3304" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Ana Paula</text>
+<circle cx="310" cy="3300" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="322" y="3304" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Fujita (não vai dormir)</text>
+<circle cx="140" cy="3323" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="152" y="3327" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Rafael (não vai dormir)</text>
+<circle cx="310" cy="3323" r="4" fill="#C9B84A" opacity="0.5"/>
+<text x="322" y="3327" font-family="Georgia, serif" font-size="11.5" fill="#E8DCC8" opacity="0.7">Cíntia (dorme na casa dela)</text>
+
+<!-- Total de participantes -->
+<line x1="100" y1="3360" x2="580" y2="3360" stroke="#2AABB3" stroke-width="0.5" opacity="0.12"/>
+<text x="340" y="3385" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#E8DCC8" opacity="0.4">Total: 37 participantes</text>
+
+<!-- Semente brotando -->
+<g transform="translate(340, 3440)" opacity="0.25">
+  <ellipse cx="0" cy="10" rx="10" ry="5" fill="#5A7A3A"/>
+  <line x1="0" y1="5" x2="0" y2="-20" stroke="#2AABB3" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M0 -12 Q-10 -20 -6 -15" fill="#2AABB3" opacity="0.6"/>
+  <path d="M0 -16 Q10 -25 7 -19" fill="#2AABB3" opacity="0.5"/>
+</g>
+
+</svg>
+
+<!-- ===== IMAGEM NÍSIA FLORESTA ===== -->
+<div style="text-align:center; padding:24px 40px 8px;">
+  <img src="nisia-floresta.png" alt="Nísia Floresta (1810–1885)" style="max-width:260px; border-radius:10px; border:2px solid rgba(42,171,179,0.25); box-shadow:0 4px 16px rgba(0,0,0,0.3);">
+  <p style="font-family:'Crimson Text',Georgia,serif; color:#d4c8b8; font-size:0.85rem; margin-top:8px; opacity:0.7;">Nísia Floresta (1810–1885)</p>
+</div>
+
+<!-- ===== LINK VÍDEO — edite o href e texto ===== -->
+<a class="nisia-link" href="https://www.youtube.com/shorts/ar7mxN69UC4" target="_blank" rel="noopener">
+  ▶ AULA 4 NB7 — NÍSIA FLORESTA
+  <span class="nisia-label">youtube.com/shorts</span>
+</a>
+
+<div class="spacer"></div>
+</div>
+
+<script>
+// Navegação interna: rola até a posição Y correspondente dentro do SVG
+function scrollToSection(svgY) {
+  event.preventDefault();
+  const svg = document.querySelector('svg');
+  const svgRect = svg.getBoundingClientRect();
+  const svgHeight = 3480; // viewBox height
+  const scale = svgRect.height / svgHeight;
+  const offset = svgRect.top + window.scrollY + (svgY * scale) - 60;
+  window.scrollTo({ top: offset, behavior: 'smooth' });
+}
+function scrollToVideo() {
+  event.preventDefault();
+  const link = document.querySelector('.nisia-link');
+  link.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>
